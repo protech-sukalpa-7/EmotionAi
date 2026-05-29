@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmotionAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <a class="logo" href="/">EmotionAI</a>
+        <div class="nav-links">
+            <a href="#upload">Upload</a>
+            <a href="#webcam">Live Camera</a>
+            <a href="#about">About</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-copy">
+                <p class="eyebrow">Facial emotion detection</p>
+                <h1>Detect emotions from images and live webcam video.</h1>
+                <p class="hero-text">
+                    Upload a face image or start the webcam feed to classify common expressions
+                    with the trained CNN model.
+                </p>
+                <div class="actions">
+                    <a class="button primary" href="#upload">Upload Image</a>
+                    <a class="button secondary" href="#webcam">Live Camera</a>
+                </div>
+            </div>
+            <img
+                class="hero-image"
+                src="{{ url_for('static', filename='my.jpg') }}"
+                alt="Person facing camera"
+            >
+        </section>
+
+        <section class="panel" id="upload">
+            <div class="section-heading">
+                <p class="eyebrow">Image prediction</p>
+                <h2>Upload a face image</h2>
+            </div>
+
+            {% if error %}
+                <p class="alert">{{ error }}</p>
+            {% endif %}
+
+            <form class="upload-form" action="{{ url_for('predict') }}" method="post" enctype="multipart/form-data">
+                <label class="file-picker" for="fileUpload">
+                    <span>Choose image</span>
+                    <input id="fileUpload" type="file" name="image" accept="image/*" required>
+                </label>
+                <button class="button primary" type="submit">Predict Emotion</button>
+            </form>
+
+            {% if image_path %}
+                <div class="result">
+                    <h3>Prediction result</h3>
+                    <img src="{{ image_path }}" alt="Processed emotion prediction">
+                </div>
+            {% endif %}
+        </section>
+
+        <section class="panel" id="webcam">
+
+    <div class="section-heading">
+        <p class="eyebrow">Real-time stream</p>
+        <h2>Live camera detection</h2>
+    </div>
+
+    <div class="camera-controls">
+
+        <button class="button primary"
+                id="startCamera">
+            Start
+        </button>
+
+        <button class="button danger"
+                id="stopCamera">
+            Stop
+        </button>
+
+    </div>
+    <div class="video-frame">
+
+    <video
+        id="video"
+        autoplay
+        playsinline
+        muted>
+    </video>
+
+    <div id="cameraPlaceholder" class="camera-placeholder">
+
+        <div class="placeholder-content">
+
+            <div class="camera-icon">
+                📷
+            </div>
+
+            <h3>
+                Camera Offline
+            </h3>
+
+            <p>
+                Click Start to begin live emotion detection
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+    <div class="emotion-box">
+
+        <h3 id="emotionResult">
+            Waiting...
+        </h3>
+
+    </div>
+
+</section>
+
+       <section class="about" id="about">
+
+    <div class="about-left">
+
+        <p class="eyebrow">
+            About EmotionAI
+        </p>
+
+        <h2>
+            AI-Powered Facial Emotion Detection System
+        </h2>
+
+        <p class="about-description">
+
+            EmotionAI is a modern Artificial Intelligence application
+            designed to recognize and classify human facial emotions
+            in real-time using Deep Learning and Computer Vision.
+
+            The system can analyze uploaded images and live webcam
+            streams to detect emotions such as Happy, Sad, Angry,
+            Fear, Neutral and Surprise with high accuracy.
+
+        </p>
+
+        <p class="about-description">
+
+            Built using Flask, TensorFlow, Keras and OpenCV,
+            the application processes facial features through a
+            Convolutional Neural Network (CNN) model trained
+            for emotion recognition tasks.
+
+        </p>
+
+    </div>
+
+
+    <div class="about-right">
+
+        <div class="about-card">
+
+            <div class="about-icon">
+                🧠
+            </div>
+
+            <h3>
+                Deep Learning
+            </h3>
+
+            <p>
+                CNN-powered emotion classification model.
+            </p>
+
+        </div>
+
+
+        <div class="about-card">
+
+            <div class="about-icon">
+                🎥
+            </div>
+
+            <h3>
+                Live Detection
+            </h3>
+
+            <p>
+                Real-time webcam emotion prediction system.
+            </p>
+
+        </div>
+
+
+        <div class="about-card">
+
+            <div class="about-icon">
+                ⚡
+            </div>
+
+            <h3>
+                Fast Processing
+            </h3>
+
+            <p>
+                Optimized TensorFlow and OpenCV pipeline.
+            </p>
+
+        </div>
+
+
+        <div class="about-card">
+
+            <div class="about-icon">
+                🔒
+            </div>
+
+            <h3>
+                Secure System
+            </h3>
+
+            <p>
+                Local image processing for better privacy.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+<footer class="footer">
+
+    <div class="footer-bg"></div>
+
+    <div class="footer-wrapper">
+
+        <div class="footer-top">
+
+            <div class="footer-brand">
+
+                <h2>EmotionAI</h2>
+
+                <p>
+                    Advanced real-time facial emotion recognition system
+                    powered by Artificial Intelligence and Deep Learning.
+                </p>
+
+            </div>
+
+
+            <div class="footer-social">
+
+    <a href="https://github.com/protech-sukalpa-7"
+       target="_blank"
+       class="social-link">
+
+        GitHub
+
+    </a>
+
+
+    <a href="https://www.linkedin.com/in/sukalpa-manna-095168322/"
+       target="_blank"
+       class="social-link">
+
+        LinkedIn
+
+    </a>
+
+
+    <a href="https://www.instagram.com/sukalpa_manna.7/"
+       target="_blank"
+       class="social-link">
+
+        Instagram
+
+    </a>
+
+</div>
+
+        </div>
+
+
+        <div class="footer-divider"></div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 EmotionAI by Sukalpa Manna • AI Emotion Recognition Platform
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
