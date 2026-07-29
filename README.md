@@ -10,6 +10,9 @@ The application detects human emotions from:
 using a Convolutional Neural Network (CNN) trained for facial expression recognition.
 
 ---
+🌐 Live Demo
+🔗 https://huggingface.co/spaces/protech-sukalpa-7/EmotionAi
+---
 
 # Features
 
